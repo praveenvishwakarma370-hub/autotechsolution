@@ -1,0 +1,162 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Poppins:wght@300;400;600&display=swap');
+
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: #0f172a;
+    color: #e2e8f0;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+h1, h2, h3 { font-family: 'Montserrat', sans-serif; font-weight: 700; }
+
+/* Fixed - Smooth Scrolling for links */
+html {
+    scroll-behavior: smooth;
+}
+
+/* 1. Navbar Fix - Modern, Sleek, and Fixed Logo Size */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 8%;
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(10px);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 2000;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.logo-container { display: flex; align-items: center; gap: 15px; }
+
+/* NEW FIXED LOGO SIZE IN NAV */
+.brand-logo { 
+    height: 40px; /* Perfectly sized for navigation */
+    width: auto; 
+    object-fit: contain; 
+}
+
+.brand-name { display: flex; flex-direction: column; line-height: 1.2; }
+.tech-text { font-size: 1.3rem; font-weight: 700; color: #38bdf8; }
+.sub-name { font-size: 0.75rem; color: #94a3b8; letter-spacing: 1px; }
+
+.nav-links { display: flex; list-style: none; gap: 30px; align-items: center; }
+.nav-links a { color: #e2e8f0; text-decoration: none; font-weight: 500; font-size: 0.9rem; transition: 0.3s; }
+.nav-links a:hover { color: #38bdf8; text-shadow: 0 0 10px rgba(56, 189, 248, 0.4); }
+
+.portal-btn {
+    background: transparent;
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    color: #38bdf8;
+    padding: 10px 22px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: 0.4s;
+    display: flex; align-items: center; gap: 8px;
+}
+.portal-btn:hover { background: #38bdf8; color: #0f172a; border-color: #38bdf8; }
+
+/* Hero Section */
+.hero {
+    height: 90vh;
+    background: linear-gradient(rgba(10,14,27,0.9), rgba(10,14,27,0.7)), 
+                url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    padding-top: 80px;
+}
+.hero-content { text-align: center; max-width: 800px; padding: 0 20px; z-index: 10; }
+.hero h1 { font-size: 3.8rem; line-height: 1.2; margin-bottom: 20px; }
+.hero h1 .accent {
+    background: linear-gradient(90deg, #fff, #38bdf8, #fff);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.hero p { font-size: 1.25rem; color: #94a3b8; margin-bottom: 40px; }
+
+.btn-main { background: #38bdf8; color: #0f172a; padding: 15px 35px; border-radius: 8px; text-decoration: none; font-weight: 700; transition: 0.4s; display: inline-block; margin: 0 10px; }
+.btn-main:hover { transform: translateY(-3px); box-shadow: 0 0 20px rgba(56, 189, 248, 0.4); }
+.btn-sub { border: 1px solid rgba(255,255,255,0.1); color: #e2e8f0; padding: 15px 35px; border-radius: 8px; text-decoration: none; font-weight: 700; transition: 0.3s; display: inline-block; margin: 0 10px; }
+.btn-sub:hover { border-color: #38bdf8; color: #38bdf8; }
+
+/* Services Section */
+.services { padding: 100px 8%; background-color: #141b2d; text-align: center; }
+.section-title { font-size: 2.8rem; margin-bottom: 60px; }
+.card-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; }
+.solution-card { background: rgba(255,255,255,0.01); border: 1px solid rgba(255,255,255,0.03); padding: 50px; border-radius: 20px; text-align: left; transition: 0.4s; }
+.solution-card:hover { background: rgba(255,255,255,0.03); border-color: #38bdf8; transform: translateY(-8px); box-shadow: 0 0 20px rgba(56, 189, 248, 0.4); }
+.card-icon { font-size: 2.8rem; color: #38bdf8; margin-bottom: 25px; }
+.solution-card h3 { font-size: 1.5rem; color: #e2e8f0; margin-bottom: 15px; }
+.solution-card p { color: #94a3b8; font-size: 0.95rem; }
+
+/* Contact Section */
+.contact { padding: 100px 8%; background-color: #0f172a; }
+.contact .container { display: flex; gap: 80px; align-items: center; max-width: 1200px; margin: 0 auto; flex-wrap: wrap; }
+.contact-form-box { flex: 1; min-width: 300px; background: #141b2d; padding: 50px; border-radius: 20px; }
+.contact-form-box h2 { font-size: 2.2rem; margin-bottom: 40px; }
+.logo-box { flex: 1; min-width: 300px; text-align: center; color: #94a3b8; }
+
+/* NEW FIXED LOGO SIZE IN ENQUIRY FORM */
+.form-side-logo { 
+    max-width: 250px; /* Larger, but fits the layout */
+    height: auto; 
+    opacity: 0.3; /* Subtle branded look */
+    margin-bottom: 20px; 
+}
+
+form input, form select, form textarea {
+    width: 100%; padding: 18px; margin-bottom: 20px;
+    background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); color: #e2e8f0; border-radius: 10px; font-family: 'Poppins', sans-serif;
+}
+form input:focus, form textarea:focus, form select:focus { outline: none; border-color: #38bdf8; }
+form button { width: 100%; padding: 18px; background: #38bdf8; border: none; color: #0f172a; font-weight: bold; border-radius: 10px; cursor: pointer; transition: 0.3s; font-size: 1rem; }
+form button:hover { filter: brightness(1.1); box-shadow: 0 0 15px rgba(56, 189, 248, 0.4); }
+
+/* 3. Modal Fix - fixed visibility, safe for file:/// */
+.modal {
+    display: none; /* Controlled ONLY by script.js domContentLoaded */
+    position: fixed;
+    z-index: 3000;
+    left: 0; top: 0; width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.85);
+    backdrop-filter: blur(8px);
+}
+.modal-content {
+    background: #141b2d;
+    border: 1px solid rgba(255,255,255,0.05);
+    margin: 8% auto;
+    padding: 40px;
+    width: 90%;
+    max-width: 400px;
+    border-radius: 20px;
+    position: relative;
+    color: #e2e8f0;
+    text-align: center;
+}
+.login-logo-header { margin-bottom: 25px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+
+/* NEW FIXED LOGO SIZE IN LOGIN MODAL */
+.modal-content img { 
+    height: 60px; /* Branded but not overpowering */
+    width: auto; 
+    object-fit: contain; 
+}
+
+.modal-content h2 { color: #38bdf8; font-size: 1.6rem; }
+.close { position: absolute; right: 25px; top: 15px; font-size: 32px; color: #94a3b8; cursor: pointer; }
+
+/* Footer */
+footer { text-align: center; padding: 40px 8%; border-top: 1px solid rgba(255,255,255,0.05); background: #0f172a; font-size: 0.9rem; color: #94a3b8; }

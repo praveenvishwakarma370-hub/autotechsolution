@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoTech Solutions | Staff Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #0f172a;
+            --secondary: #1e293b;
+            --accent: #38bdf8;
+            --text: #e2e8f0;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--primary);
+            color: var(--text);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Sidebar Upgrade */
+        .sidebar {
+            width: 280px;
+            background: var(--secondary);
+            display: flex;
+            flex-direction: column;
+            padding: 30px 20px;
+            border-right: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .sidebar-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        .sidebar-header img {
+            height: 40px;
+            width: auto;
+        }
+
+        .sidebar h2 {
+            font-size: 1.1rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .sidebar ul { list-style: none; flex-grow: 1; }
+
+        .sidebar ul li {
+            padding: 15px 12px;
+            margin-bottom: 8px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--text-muted);
+        }
+
+        .sidebar ul li i { font-size: 1.1rem; }
+
+        .sidebar ul li:hover, .sidebar ul li.active {
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--accent);
+        }
+
+        .logout-btn {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: 0.3s;
+        }
+
+        .logout-btn:hover { opacity: 0.8; transform: translateY(-2px); }
+
+        /* Main Content Upgrade */
+        .main-content {
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .header-top h1 { font-size: 1.8rem; font-family: 'Montserrat', sans-serif; }
+        .header-top h1 span { color: var(--accent); }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: var(--secondary);
+            padding: 25px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.05);
+            text-align: left;
+            transition: 0.3s;
+        }
+
+        .stat-card:hover { border-color: var(--accent); transform: translateY(-5px); }
+
+        .stat-card p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 5px; }
+        .stat-card h3 { font-size: 2.2rem; color: var(--text); }
+        .stat-card .icon-box {
+            width: 45px; height: 45px;
+            background: rgba(56, 189, 248, 0.1);
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+
+        /* Table Style */
+        .recent-activity {
+            background: var(--secondary);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .recent-activity h3 { margin-bottom: 20px; font-size: 1.2rem; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            padding: 15px;
+            color: var(--text-muted);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            font-weight: 500;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.95rem;
+        }
+
+        .status {
+            padding: 5px 12px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status.paid { background: rgba(34, 197, 94, 0.1); color: #22c55e; }
+        .status.pending { background: rgba(245, 158, 11, 0.1); color: #f59e0b; }
+
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <img src="logo.png" alt="AutoTech">
+            <h2>AutoTech Portal</h2>
+        </div>
+        <ul>
+            <li class="active"><i class="fas fa-chart-pie"></i> Overview</li>
+            <li><i class="fas fa-envelope-open-text"></i> New Enquiries</li>
+            <li><i class="fas fa-school"></i> School Clients</li>
+            <li><i class="fas fa-hotel"></i> Hotel Clients</li>
+            <li><i class="fas fa-box"></i> Stock Control</li>
+            <li><i class="fas fa-cog"></i> Settings</li>
+        </ul>
+        <button class="logout-btn" onclick="window.location.href='index.html'">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+    </div>
+
+    <div class="main-content">
+        <div class="header-top">
+            <h1>Welcome back, <span>Praveen</span>!</h1>
+            <p id="current-date" style="color: var(--text-muted);"></p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="icon-box"><i class="fas fa-users"></i></div>
+                <p>Total Enquiries</p>
+                <h3>24</h3>
+            </div>
+            <div class="stat-card">
+                <div class="icon-box"><i class="fas fa-file-invoice"></i></div>
+                <p>Active Licenses</p>
+                <h3>15</h3>
+            </div>
+            <div class="stat-card">
+                <div class="icon-box"><i class="fas fa-tasks"></i></div>
+                <p>Pending Tasks</p>
+                <h3>08</h3>
+            </div>
+        </div>
+
+        <div class="recent-activity">
+            <h3>Recent Business Activity</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Customer Name</th>
+                        <th>Software Type</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>01 April 2026</td>
+                        <td>Modern Public School</td>
+                        <td>School ERP</td>
+                        <td><span class="status paid">Paid</span></td>
+                    </tr>
+                    <tr>
+                        <td>31 March 2026</td>
+                        <td>Grand Plaza Hotel</td>
+                        <td>Hotel Management</td>
+                        <td><span class="status pending">Follow-up</span></td>
+                    </tr>
+                    <tr>
+                        <td>30 March 2026</td>
+                        <td>City Medicos</td>
+                        <td>DMS 2.0</td>
+                        <td><span class="status paid">Paid</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // Set real-time date
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('current-date').innerText = new Date().toLocaleDateString(undefined, options);
+    </script>
+
+</body>
+</html>

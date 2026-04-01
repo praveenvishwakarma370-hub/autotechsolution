@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoTech Solutions | Smart Automation, Scalable Systems</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body id="landing">
+
+    <nav class="navbar">
+        <div class="logo-container">
+            <img src="logo.png" alt="AutoTech Solutions Logo" class="brand-logo">
+            <div class="brand-name">
+                <span class="tech-text">AUTO</span><span>TECH</span>
+                <span class="sub-name">SOLUTIONS</span>
+            </div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#landing" id="home-link">Home</a></li>
+            <li><a href="#services">Solutions</a></li>
+            <li><a href="#enquiry">Enquiry</a></li>
+            <li><button class="portal-btn" onclick="toggleLogin()">
+                <i class="fas fa-lock"></i> Staff Portal
+            </button></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Automate Your Future, <br> <span class="accent">Digitize Your Business</span></h1>
+            <p>From DMS 2.0 to custom School ERP, we build intelligent systems that scale.</p>
+            <div class="hero-btns">
+                <a href="#enquiry" class="btn-main">Get a Free Demo</a>
+                <a href="#services" class="btn-sub">Our Solutions</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="services" class="services">
+        <h2 class="section-title">End-to-End Software Solutions</h2>
+        <p class="section-subtitle">Tailored systems designed for efficiency and growth.</p>
+        <div class="card-container">
+            <div class="solution-card">
+                <div class="card-icon"><i class="fas fa-school"></i></div>
+                <h3>Unified School ERP</h3>
+                <p>Fee collections, student records, grading, and parent portals, all in one place.</p>
+            </div>
+            <div class="solution-card">
+                <div class="card-icon"><i class="fas fa-hotel"></i></div>
+                <h3>Hospitality Management</h3>
+                <p>Integrated booking, POS, inventory, and staff management for hotels.</p>
+            </div>
+            <div class="solution-card">
+                <div class="card-icon"><i class="fas fa-cogs"></i></div>
+                <h3>DMS 2.0 (Daily Ops)</h3>
+                <p>Advanced real-time stock management and professional invoicing.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="enquiry" class="contact">
+        <div class="container">
+            <div class="contact-form-box">
+                <h2>Start Your Project</h2>
+                <form id="contactForm">
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Your Business Email" required>
+                    <select>
+                        <option>School ERP</option>
+                        <option>Hotel Management</option>
+                        <option>DMS 2.0</option>
+                        <option>Custom Portal</option>
+                    </select>
+                    <textarea placeholder="Describe your requirement..."></textarea>
+                    <button type="submit">Submit Enquiry</button>
+                </form>
+            </div>
+            <div class="logo-box">
+                <img src="logo.png" alt="AutoTech Solutions Logo" class="form-side-logo">
+                <p>AutoTech Solutions: Engineered for Automation.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 AutoTech Solutions. All rights reserved.</p>
+    </footer>
+
+    <div id="loginModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close" onclick="toggleLogin()">&times;</span>
+            <div class="login-logo-header">
+                <img src="logo.png" alt="Logo">
+                <h2>Staff Portal</h2>
+            </div>
+            <form id="loginForm">
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="username" placeholder="Username" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-key"></i>
+                    <input type="password" id="password" placeholder="Password" required>
+                </div>
+                <button type="button" onclick="handleLogin()">Log In</button>
+            </form>
+            <p id="loginMsg" class="error-msg"></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
